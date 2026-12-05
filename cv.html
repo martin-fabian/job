@@ -1,701 +1,189 @@
-<!DOCTYPE html>
-<html lang="cs">
+<!doctype html>
+<html lang="cs" data-lang="cs">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Martin Fabián — Senior Java &amp; Angular Developer · CV</title>
-    <meta
-      name="description"
-      content="Curriculum vitae Martina Fabiána — Senior Full-Stack Developer se zaměřením na Java (Spring Boot, WebFlux) a Angular (NgRx, RxJS). 6+ let enterprise praxe."
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Martin Fabián — CV</title>
+    <meta name="description" content="Životopis: Martin Fabián, senior full-stack vývojář (Java / Spring Boot, Angular)." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
     <style>
-      :root {
-        --bg: #0c0905;
-        --section-bg: #181108;
-        --card: #22180c;
-        --card-hover: #2d2112;
-        --border: rgba(210, 165, 80, 0.13);
-        --accent: #c47c2c;
-        --accent2: #d9a04e;
-        --accent3: #f0c870;
-        --text: #f0e6d0;
-        --muted: #9a8464;
-        --green: #5dba8a;
-        --radius: 14px;
+      .cv { max-width: 860px; margin: 32px auto 64px; padding: 0 20px; }
+      .sheet { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px; }
+      .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+      .toolbar a, .toolbar button { font-size: 14px; }
+      .toolbar button { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 14px; color: var(--text); }
+      .cv-head { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 2px solid var(--accent); }
+      .cv-head h1 { font-size: 34px; margin-bottom: 2px; }
+      .cv-head .role { font-size: 17px; color: var(--accent); font-weight: 600; }
+      .contacts { list-style: none; font-size: 14px; color: var(--muted); text-align: right; }
+      .contacts li + li { margin-top: 2px; }
+      .cv h2 { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 28px 0 12px; }
+      .cv p, .cv li { font-size: 15px; }
+      .skills { display: grid; grid-template-columns: 170px 1fr; gap: 6px 16px; font-size: 15px; }
+      .skills dt { font-weight: 600; }
+      .skills dd { color: var(--muted); }
+      .job { padding: 14px 0; border-top: 1px solid var(--border); break-inside: avoid; }
+      .job:first-of-type { border-top: 0; padding-top: 0; }
+      .job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .job-head h3 { font-size: 16px; margin: 0; }
+      .job-head .when { font-size: 14px; color: var(--muted); white-space: nowrap; }
+      .job .org { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+      .job ul { padding-left: 18px; color: var(--text); }
+      .job li + li { margin-top: 2px; }
+      .job .stack { font-size: 13px; color: var(--muted); margin-top: 6px; }
+      @media (max-width: 640px) {
+        .sheet { padding: 24px; }
+        .contacts { text-align: left; }
+        .skills { grid-template-columns: 1fr; }
+        .skills dd { margin-bottom: 8px; }
       }
-
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background: url('home.jpg') center center / cover no-repeat;
-        opacity: 0.06;
-        pointer-events: none;
-        z-index: 0;
-      }
-
-      nav, section, footer { position: relative; z-index: 1; }
-
-      .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-      section { padding: 12px 0; }
-
-      section:not(#spotlight) > .container {
-        background: var(--section-bg);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 44px 40px;
-        margin-bottom: 12px;
-      }
-
-      /* ── NAV ── */
-      nav {
-        position: fixed;
-        top: 0; left: 0; right: 0;
-        z-index: 100;
-        background: rgba(12,9,5,0.92);
-        backdrop-filter: blur(16px);
-        border-bottom: 1px solid var(--border);
-      }
-      nav .inner {
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 0 20px;
-        height: 60px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .nav-logo { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
-      .nav-logo span { color: var(--accent2); }
-      .nav-right { display: flex; align-items: center; gap: 16px; }
-      .nav-links { display: flex; gap: 20px; list-style: none; }
-      .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-      .nav-links a:hover { color: var(--text); }
-
-      .lang-toggle {
-        display: flex; align-items: center; gap: 2px;
-        background: rgba(255,255,255,0.04);
-        border: 1px solid var(--border);
-        border-radius: 8px; padding: 3px;
-      }
-      .lang-btn {
-        padding: 4px 10px; border-radius: 6px; border: none;
-        background: transparent; color: var(--muted);
-        font-size: 12px; font-weight: 600; cursor: pointer;
-        transition: all 0.18s; letter-spacing: 0.04em;
-      }
-      .lang-btn.active { background: var(--accent); color: #fff; }
-      .lang-btn:not(.active):hover { color: var(--text); }
-
-      .print-btn {
-        padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
-        background: transparent; color: var(--muted);
-        font-size: 12px; font-weight: 600; cursor: pointer;
-        transition: all 0.18s; letter-spacing: 0.04em;
-        display: inline-flex; align-items: center; gap: 6px;
-      }
-      .print-btn:hover { color: var(--accent2); border-color: rgba(210,165,80,0.3); }
-
-      /* ── SPOTLIGHT ── */
-      #spotlight {
-        padding-top: 120px;
-        padding-bottom: 40px;
-        position: relative;
-        overflow: hidden;
-      }
-      .spotlight-glow {
-        position: absolute;
-        top: -180px; left: 50%;
-        transform: translateX(-50%);
-        width: 700px; height: 700px;
-        background: radial-gradient(circle, rgba(196,124,44,0.12) 0%, transparent 70%);
-        pointer-events: none;
-      }
-      .spotlight-inner {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 48px;
-        align-items: center;
-      }
-      .avatar {
-        width: 150px; height: 150px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 2px solid rgba(217,160,78,0.35);
-        box-shadow: 0 0 32px rgba(196,124,44,0.2);
-        flex-shrink: 0;
-      }
-
-      h1 {
-        font-size: clamp(30px, 4.8vw, 44px);
-        font-weight: 700;
-        letter-spacing: -0.03em;
-        line-height: 1.15;
-        margin-bottom: 8px;
-        color: #fff;
-      }
-      .subtitle {
-        font-size: clamp(16px, 2vw, 20px);
-        color: var(--accent2);
-        font-weight: 500;
-        letter-spacing: -0.01em;
-        margin-bottom: 22px;
-      }
-
-      .contact-row {
-        display: flex; flex-wrap: wrap; gap: 10px;
-        margin-top: 20px;
-      }
-      .contact-chip {
-        display: inline-flex; align-items: center; gap: 8px;
-        padding: 8px 14px; border-radius: 8px;
-        border: 1px solid var(--border);
-        background: rgba(255,255,255,0.03);
-        color: var(--text); text-decoration: none;
-        font-size: 13px; font-weight: 500;
-        transition: all 0.2s;
-      }
-      .contact-chip:hover { border-color: rgba(210,165,80,0.3); background: rgba(196,124,44,0.1); color: var(--accent2); }
-
-      .summary-box {
-        margin-top: 26px;
-        padding: 18px 22px;
-        border-radius: var(--radius);
-        background: linear-gradient(135deg, rgba(196,124,44,0.08) 0%, rgba(240,200,112,0.03) 100%);
-        border: 1px solid rgba(210,165,80,0.18);
-        font-size: 14px;
-        color: var(--text);
-        line-height: 1.75;
-        max-width: 640px;
-      }
-      .summary-box strong { color: var(--accent2); font-weight: 600; }
-
-      /* ── SECTION HEADERS ── */
-      .section-label { font-size: 11px; font-weight: 600; color: var(--accent2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
-      h2 { font-size: clamp(22px, 3.5vw, 28px); font-weight: 700; letter-spacing: -0.02em; color: #fff; margin-bottom: 16px; }
-
-      /* ── QUICK FACTS ── */
-      .facts-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-        margin-bottom: 8px;
-      }
-      .fact-card {
-        padding: 16px 18px;
-        border-radius: var(--radius);
-        background: var(--card);
-        border: 1px solid var(--border);
-      }
-      .fact-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
-      .fact-value { font-size: 14px; color: #fff; font-weight: 500; }
-
-      /* ── SKILLS ── */
-      .skills-primary {
-        display: flex; flex-wrap: wrap; gap: 8px;
-        margin-bottom: 14px;
-      }
-      .skill-chip.primary {
-        background: linear-gradient(135deg, rgba(196,124,44,0.22) 0%, rgba(240,200,112,0.1) 100%);
-        border: 1px solid rgba(210,165,80,0.35);
-        color: #fff;
-        font-weight: 600;
-      }
-      .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
-      .skill-chip {
-        padding: 9px 14px; border-radius: 8px;
-        background: var(--card); border: 1px solid var(--border);
-        font-size: 13px; font-weight: 500; color: var(--text);
-        text-align: center; transition: all 0.2s;
-      }
-      .skill-chip:hover { background: var(--card-hover); border-color: rgba(210,165,80,0.3); color: var(--accent2); }
-
-      .skill-group-label {
-        font-size: 12px; color: var(--muted);
-        text-transform: uppercase; letter-spacing: 0.08em;
-        margin: 14px 0 10px;
-        font-weight: 600;
-      }
-      .skill-group-label:first-child { margin-top: 0; }
-
-      /* ── EXPERIENCE ── */
-      .timeline { display: flex; flex-direction: column; gap: 10px; }
-      .exp-card {
-        padding: 22px 24px 22px 44px;
-        border-radius: var(--radius);
-        background: var(--card); border: 1px solid var(--border);
-        transition: all 0.2s; position: relative;
-      }
-      .exp-card::before {
-        content: ""; position: absolute;
-        left: 18px; top: 28px;
-        width: 8px; height: 8px; border-radius: 50%;
-        background: var(--accent2); box-shadow: 0 0 8px var(--accent2);
-      }
-      .exp-card:hover { background: var(--card-hover); border-color: rgba(210,165,80,0.2); }
-      .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
-      .exp-role { font-size: 15px; font-weight: 600; color: #fff; }
-      .exp-period { font-size: 12px; color: var(--muted); padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,0.04); white-space: nowrap; flex-shrink: 0; }
-      .exp-company { font-size: 13px; color: var(--accent2); margin-bottom: 10px; font-weight: 500; }
-      .exp-desc { font-size: 13.5px; color: var(--text); line-height: 1.7; opacity: 0.85; }
-      .exp-bullets { list-style: none; margin-top: 10px; padding: 0; }
-      .exp-bullets li {
-        padding-left: 18px; position: relative;
-        font-size: 13px; color: var(--muted); line-height: 1.7;
-        margin-bottom: 4px;
-      }
-      .exp-bullets li::before {
-        content: "▸"; position: absolute; left: 2px;
-        color: var(--accent2); font-size: 11px; top: 2px;
-      }
-      .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-      .tag { padding: 3px 9px; border-radius: 4px; background: rgba(196,124,44,0.12); color: var(--accent2); font-size: 11px; font-weight: 500; }
-
-      /* ── PROJECT ── */
-      .project-card {
-        border-radius: var(--radius);
-        background: linear-gradient(135deg, rgba(196,124,44,0.1) 0%, rgba(240,200,112,0.05) 100%);
-        border: 1px solid rgba(210,165,80,0.22);
-        padding: 28px 30px;
-      }
-      .project-card h3 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px; letter-spacing: -0.02em; }
-      .project-card p { font-size: 14px; color: var(--muted); line-height: 1.75; margin-bottom: 14px; }
-      .project-meta { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 14px; }
-      .pm-num { font-size: 18px; font-weight: 700; color: #fff; }
-      .pm-num span { color: var(--accent2); }
-      .pm-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-      .project-links { display: flex; gap: 10px; flex-wrap: wrap; }
-      .project-link {
-        display: inline-flex; align-items: center; gap: 6px;
-        padding: 8px 14px; border-radius: 8px;
-        border: 1px solid var(--border); background: rgba(255,255,255,0.03);
-        color: var(--text); text-decoration: none;
-        font-size: 12px; font-weight: 500;
-        transition: all 0.2s;
-      }
-      .project-link:hover { border-color: rgba(210,165,80,0.3); background: rgba(196,124,44,0.1); color: var(--accent2); }
-
-      /* ── LANGUAGES ── */
-      .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-      .lang-card {
-        padding: 14px 18px;
-        border-radius: var(--radius);
-        background: var(--card); border: 1px solid var(--border);
-      }
-      .lang-name { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 3px; }
-      .lang-level { font-size: 12px; color: var(--accent2); }
-
-      /* ── FOOTER ── */
-      footer { border-top: 1px solid var(--border); padding: 24px 0; background: var(--bg); }
-      footer .inner { max-width: 960px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-      footer p { font-size: 12px; color: var(--muted); }
-      footer a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-      footer a:hover { color: var(--text); }
-
-      /* ── MOBILE ── */
-      @media (max-width: 720px) {
-        section:not(#spotlight) > .container { padding: 28px 20px; }
-        .nav-links { display: none; }
-        .spotlight-inner { grid-template-columns: 1fr; gap: 20px; }
-        .avatar { width: 96px; height: 96px; order: -1; }
-        .facts-grid { grid-template-columns: repeat(2, 1fr); }
-      }
-
-      /* ── PRINT ── */
       @media print {
-        :root {
-          --bg: #ffffff;
-          --section-bg: #ffffff;
-          --card: #fafafa;
-          --card-hover: #fafafa;
-          --border: rgba(0,0,0,0.12);
-          --text: #1a1a1a;
-          --muted: #555;
-          --accent: #8a5420;
-          --accent2: #a66a28;
-          --accent3: #c28a3a;
-        }
-        body { background: #fff; color: #1a1a1a; }
-        body::before { display: none; }
-        nav, .print-btn, .lang-toggle, footer a, .project-links { display: none !important; }
-        #spotlight { padding-top: 10px !important; padding-bottom: 8px !important; }
-        section { padding: 2px 0 !important; }
-        section > .container {
-          background: #fff !important;
-          border: none !important;
-          padding: 6px 0 !important;
-          margin-bottom: 2px !important;
-          border-radius: 0 !important;
-          page-break-inside: avoid;
-        }
-        .exp-card, .fact-card, .lang-card, .project-card, .summary-box {
-          background: #fafafa !important;
-          border: 1px solid rgba(0,0,0,0.1) !important;
-          page-break-inside: avoid;
-          box-shadow: none !important;
-        }
-        .skill-chip { background: #f2f2f2 !important; border: 1px solid rgba(0,0,0,0.08) !important; color: #1a1a1a !important; }
-        .skill-chip.primary { background: #fff3dc !important; color: #1a1a1a !important; border-color: #e0b370 !important; }
-        h1, h2, h3 { color: #1a1a1a !important; }
-        .subtitle, .section-label, .exp-company, .lang-level { color: #8a5420 !important; }
-        .exp-desc, .exp-bullets li, .fact-label, .project-card p { color: #555 !important; opacity: 1 !important; }
-        .avatar { width: 110px; height: 110px; box-shadow: none !important; }
-        .exp-card::before { background: #8a5420 !important; box-shadow: none !important; }
-        .tag { background: #fff3dc !important; color: #8a5420 !important; }
-        a { color: #8a5420 !important; text-decoration: none; }
-        @page { margin: 14mm; }
+        @page { size: A4; margin: 14mm; }
+        body { background: #fff; }
+        .toolbar { display: none; }
+        .cv { margin: 0; padding: 0; max-width: none; }
+        .sheet { border: 0; padding: 0; }
+        a { color: inherit; text-decoration: none; }
       }
     </style>
   </head>
   <body>
-
-    <!-- NAV -->
-    <nav>
-      <div class="inner">
-        <a href="index.html" class="nav-logo">Martin <span>Fabián</span> · CV</a>
-        <div class="nav-right">
-          <ul class="nav-links">
-            <li><a href="#skills"     data-cs="Dovednosti"   data-en="Skills">Dovednosti</a></li>
-            <li><a href="#experience" data-cs="Zkušenosti"   data-en="Experience">Zkušenosti</a></li>
-            <li><a href="#project"    data-cs="Projekt"      data-en="Project">Projekt</a></li>
-            <li><a href="#languages"  data-cs="Jazyky"       data-en="Languages">Jazyky</a></li>
-            <li><a href="index.html"  data-cs="← Zpět"       data-en="← Back">← Zpět</a></li>
-          </ul>
-          <button class="print-btn" onclick="window.print()">
-            <span data-cs="🖨 Tisk / PDF" data-en="🖨 Print / PDF">🖨 Tisk / PDF</span>
-          </button>
-          <div class="lang-toggle">
-            <button class="lang-btn active" data-lang="cs">CS</button>
-            <button class="lang-btn"        data-lang="en">EN</button>
+    <div class="cv">
+      <div class="toolbar">
+        <a href="index.html"><span lang="cs">← Spolupráce na volné noze</span><span lang="en">← Freelance services</span></a>
+        <div style="display:flex; gap:8px; align-items:center">
+          <button type="button" onclick="window.print()"><span lang="cs">Tisk / PDF</span><span lang="en">Print / PDF</span></button>
+          <div class="lang" role="group" aria-label="Jazyk / Language">
+            <button type="button" data-lang="cs" aria-pressed="true">CS</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
           </div>
         </div>
       </div>
-    </nav>
 
-    <!-- SPOTLIGHT -->
-    <section id="spotlight">
-      <div class="spotlight-glow"></div>
-      <div class="container">
-        <div class="spotlight-inner">
+      <article class="sheet">
+        <header class="cv-head">
           <div>
             <h1>Martin Fabián</h1>
-            <div class="subtitle" data-cs="Senior Java &amp; Angular Developer · 6+ let praxe"
-                                  data-en="Senior Java &amp; Angular Developer · 6+ years experience">
-              Senior Java &amp; Angular Developer · 6+ let praxe
-            </div>
-
-            <div class="contact-row">
-              <a href="mailto:martin.fabian@vydajka.fun" class="contact-chip">✉️ martin.fabian@vydajka.fun</a>
-              <a href="https://www.linkedin.com/in/martin-fabian-ai" target="_blank" rel="noopener" class="contact-chip">🔗 LinkedIn</a>
-              <a href="https://vydajka.fun" target="_blank" rel="noopener" class="contact-chip">🌐 vydajka.fun</a>
-              <span class="contact-chip" style="cursor:default" data-cs="📍 ČR · 100% Remote" data-en="📍 Czech Republic · 100% Remote">📍 ČR · 100% Remote</span>
-            </div>
-
-            <div class="summary-box">
-              <span data-cs="Senior full-stack vývojář se silným zaměřením na <strong>Java</strong> (Spring Boot, WebFlux, Kafka) a <strong>Angular</strong> (NgRx, RxJS, TypeScript). Přes 6 let enterprise praxe — aktuálně Java Developer pro regulované finanční prostředí. Solidní DevOps základ (Linux VPS, Docker, CI/CD), zkušenosti s velkými mikroservisními systémy i end-to-end vývojem produktů od nuly."
-                    data-en="Senior full-stack developer with strong focus on <strong>Java</strong> (Spring Boot, WebFlux, Kafka) and <strong>Angular</strong> (NgRx, RxJS, TypeScript). 6+ years of enterprise practice — currently Java Developer in a regulated financial environment. Solid DevOps fundamentals (Linux VPS, Docker, CI/CD), experience with large microservice systems as well as end-to-end product development from scratch.">
-                Senior full-stack vývojář se silným zaměřením na <strong>Java</strong> (Spring Boot, WebFlux, Kafka) a <strong>Angular</strong> (NgRx, RxJS, TypeScript). Přes 6 let enterprise praxe — aktuálně Java Developer pro regulované finanční prostředí. Solidní DevOps základ (Linux VPS, Docker, CI/CD), zkušenosti s velkými mikroservisními systémy i end-to-end vývojem produktů od nuly.
-              </span>
-            </div>
+            <p class="role"><span lang="cs">Senior full-stack vývojář · Java / Spring Boot, Angular</span><span lang="en">Senior Full-Stack Engineer · Java / Spring Boot, Angular</span></p>
           </div>
-          <img src="me.jpg" alt="Martin Fabián" class="avatar" />
-        </div>
-      </div>
-    </section>
+          <ul class="contacts">
+            <li><a href="mailto:martin.fabian@centrum.cz">martin.fabian@centrum.cz</a></li>
+            <li><a href="https://www.linkedin.com/in/martin-fabian-ai/">linkedin.com/in/martin-fabian-ai</a></li>
+            <li><a href="https://github.com/martin-fabian">github.com/martin-fabian</a></li>
+            <li><span lang="cs">Praha · remote · OSVČ</span><span lang="en">Prague · remote · contractor</span></li>
+          </ul>
+        </header>
 
-    <!-- QUICK FACTS -->
-    <section id="facts">
-      <div class="container">
-        <p class="section-label" data-cs="Přehled" data-en="At a glance">Přehled</p>
-        <div class="facts-grid">
-          <div class="fact-card">
-            <div class="fact-label" data-cs="Seniorita" data-en="Seniority">Seniorita</div>
-            <div class="fact-value" data-cs="6+ let komerční praxe" data-en="6+ years professional">6+ let komerční praxe</div>
-          </div>
-          <div class="fact-card">
-            <div class="fact-label" data-cs="Hlavní stack" data-en="Primary stack">Hlavní stack</div>
-            <div class="fact-value">Java · Angular</div>
-          </div>
-          <div class="fact-card">
-            <div class="fact-label" data-cs="Formát spolupráce" data-en="Engagement">Formát spolupráce</div>
-            <div class="fact-value" data-cs="Kontrakt · OSVČ" data-en="Contract · Sole trader">Kontrakt · OSVČ</div>
-          </div>
-          <div class="fact-card">
-            <div class="fact-label" data-cs="Lokace" data-en="Location">Lokace</div>
-            <div class="fact-value" data-cs="Remote (ČR)" data-en="Remote (CZ)">Remote (ČR)</div>
-          </div>
-        </div>
-      </div>
-    </section>
+        <h2><span lang="cs">Profil</span><span lang="en">Profile</span></h2>
+        <p lang="cs">Full-stack vývojář s praxí od roku 2019 v bankovnictví, pojišťovnictví, státní správě a logistice. Nejsilnější v Javě (Spring Boot, WebFlux) a Angularu (RxJS, NgRx). Umím vzít aplikaci od požadavku přes návrh, backend a frontend až po nasazení a provoz. AI nástroje používám k urychlení práce; každou změnu ověřuji a za výsledek ručím sám.</p>
+        <p lang="en">Full-stack developer since 2019 across banking, insurance, the public sector and logistics. Strongest in Java (Spring Boot, WebFlux) and Angular (RxJS, NgRx). I take an application from requirement through design, backend and frontend to deployment and operation. I use AI tools to work faster; every change is verified and I am accountable for the result.</p>
 
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="container">
-        <p class="section-label" data-cs="Klíčové dovednosti" data-en="Core skills">Klíčové dovednosti</p>
-        <h2 data-cs="Hlavní specializace: Java a Angular" data-en="Main specialization: Java and Angular">
-          Hlavní specializace: Java a Angular
-        </h2>
+        <h2><span lang="cs">Dovednosti</span><span lang="en">Skills</span></h2>
+        <dl class="skills">
+          <dt>Backend</dt><dd>Java 17+, Spring Boot, Spring WebFlux, R2DBC, Hibernate, Java EE, REST, Kafka, .NET Core</dd>
+          <dt>Frontend</dt><dd>Angular, TypeScript, RxJS, NgRx, signals, React</dd>
+          <dt lang="cs">Data</dt><dt lang="en">Data</dt><dd>PostgreSQL, Oracle, SQL</dd>
+          <dt lang="cs">Provoz</dt><dt lang="en">Operations</dt><dd>Linux, Bash, Docker, CI/CD, Azure (AZ-900), DNS / SSL</dd>
+          <dt lang="cs">Testování</dt><dt lang="en">Testing</dt><dd>unit, integration, end-to-end (Puppeteer, Cucumber)</dd>
+        </dl>
 
-        <div class="skill-group-label" data-cs="Primární — enterprise praxe" data-en="Primary — enterprise experience">Primární — enterprise praxe</div>
-        <div class="skills-primary">
-          <div class="skill-chip primary">Java 17+</div>
-          <div class="skill-chip primary">Spring Boot</div>
-          <div class="skill-chip primary">Spring WebFlux</div>
-          <div class="skill-chip primary">Angular 15+</div>
-          <div class="skill-chip primary">TypeScript</div>
-          <div class="skill-chip primary">RxJS / NgRx</div>
-          <div class="skill-chip primary">PostgreSQL</div>
-          <div class="skill-chip primary">Kafka</div>
+        <h2><span lang="cs">Praxe</span><span lang="en">Experience</span></h2>
+
+        <div class="job">
+          <div class="job-head"><h3><span lang="cs">Full-stack vývojář na volné noze</span><span lang="en">Freelance Full-Stack Engineer</span></h3><span class="when"><span lang="cs">01/2026 – dosud</span><span lang="en">01/2026 – present</span></span></div>
+          <p class="org"><span lang="cs">OSVČ · remote</span><span lang="en">Self-employed · remote</span></p>
+          <ul>
+            <li lang="cs">Vývoj a úpravy full-stack řešení pro klienty (Angular, React, TypeScript, Java, integrace API)</li>
+            <li lang="en">Building and improving full-stack solutions for clients (Angular, React, TypeScript, Java, API integrations)</li>
+          </ul>
         </div>
 
-        <div class="skill-group-label" data-cs="Doplňkové — rutinní zacházení" data-en="Complementary — routine use">Doplňkové — rutinní zacházení</div>
-        <div class="skills-grid">
-          <div class="skill-chip">Docker</div>
-          <div class="skill-chip">Linux / VPS</div>
-          <div class="skill-chip">CI/CD</div>
-          <div class="skill-chip">Azure</div>
-          <div class="skill-chip">Git</div>
-          <div class="skill-chip">REST APIs</div>
-          <div class="skill-chip">R2DBC</div>
-          <div class="skill-chip">.NET Core</div>
-          <div class="skill-chip">React</div>
-          <div class="skill-chip">Python</div>
-          <div class="skill-chip">Android Studio</div>
-          <div class="skill-chip">AI Integration</div>
+        <div class="job">
+          <div class="job-head"><h3><span lang="cs">Full-stack vývojář</span><span lang="en">Full-Stack Engineer</span></h3><span class="when">07/2025 – 11/2026</span></div>
+          <p class="org"><span lang="cs">Česká pojišťovna (jméno pod NDA) · remote</span><span lang="en">Czech insurance company (name under NDA) · remote</span></p>
+          <ul>
+            <li lang="cs">Funkce napříč frontendem a backendem enterprise systémů v pojišťovnictví</li>
+            <li lang="en">Features across frontend and backend of enterprise insurance systems</li>
+            <li lang="cs">Integrace řízené událostmi (Kafka) a přes API</li>
+            <li lang="en">Event-driven (Kafka) and API-based integrations</li>
+          </ul>
+          <p class="stack">Java, Spring Boot, Angular, React, PostgreSQL, Kafka, Docker, Python</p>
         </div>
-      </div>
-    </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="container">
-        <p class="section-label" data-cs="Profesní zkušenosti" data-en="Professional experience">Profesní zkušenosti</p>
-        <h2 data-cs="Pracovní historie" data-en="Work history">Pracovní historie</h2>
-
-        <div class="timeline">
-
-          <!-- Current: Java -->
-          <div class="exp-card">
-            <div class="exp-header">
-              <div class="exp-role">Java Developer</div>
-              <div class="exp-period">Jul 2025 – <span data-cs="současnost" data-en="Present">současnost</span></div>
-            </div>
-            <div class="exp-company" data-cs="Česká pojišťovací instituce · Full-time · Remote" data-en="Czech insurance institution · Full-time · Remote">
-              Česká pojišťovací instituce · Full-time · Remote
-            </div>
-            <div class="exp-desc"
-                 data-cs="Enterprise Java vývoj v regulovaném finančním prostředí. Mikroservisy, event-driven architektura a kontejnerizace s nejvyššími nároky na bezpečnost a stabilitu."
-                 data-en="Enterprise Java development in a regulated financial environment. Microservices, event-driven architecture and containerization with the highest demands on security and stability.">
-              Enterprise Java vývoj v regulovaném finančním prostředí. Mikroservisy, event-driven architektura a kontejnerizace s nejvyššími nároky na bezpečnost a stabilitu.
-            </div>
-            <ul class="exp-bullets">
-              <li data-cs="Vývoj a údržba mikroservis v Java / Spring Boot napojených na Kafka event streaming"
-                  data-en="Development and maintenance of Java / Spring Boot microservices integrated with Kafka event streaming">
-                Vývoj a údržba mikroservis v Java / Spring Boot napojených na Kafka event streaming
-              </li>
-              <li data-cs="Integrace s PostgreSQL, návrh datového modelu a optimalizace dotazů"
-                  data-en="PostgreSQL integration, data model design and query optimization">
-                Integrace s PostgreSQL, návrh datového modelu a optimalizace dotazů
-              </li>
-              <li data-cs="Nasazení prostřednictvím Docker / kontejnerových pipeline, podpora produkčního provozu"
-                  data-en="Deployment via Docker / container pipelines, production support">
-                Nasazení prostřednictvím Docker / kontejnerových pipeline, podpora produkčního provozu
-              </li>
-              <li data-cs="Dodržování interních compliance a security standardů typických pro finanční sektor"
-                  data-en="Compliance with internal security standards typical for the financial sector">
-                Dodržování interních compliance a security standardů typických pro finanční sektor
-              </li>
-            </ul>
-            <div class="exp-tags">
-              <span class="tag">Java</span>
-              <span class="tag">Spring Boot</span>
-              <span class="tag">Kafka</span>
-              <span class="tag">Docker</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Microservices</span>
-            </div>
-          </div>
-
-          <!-- Founder: Vydajka -->
-          <div class="exp-card">
-            <div class="exp-header">
-              <div class="exp-role" data-cs="Zakladatel &amp; Full-Stack Developer" data-en="Founder &amp; Full-Stack Developer">
-                Zakladatel &amp; Full-Stack Developer
-              </div>
-              <div class="exp-period">Dec 2022 – <span data-cs="současnost" data-en="Present">současnost</span></div>
-            </div>
-            <div class="exp-company" data-cs="Vydajka.fun · OSVČ · Remote" data-en="Vydajka.fun · Self-employed · Remote">
-              Vydajka.fun · OSVČ · Remote
-            </div>
-            <div class="exp-desc"
-                 data-cs="Kompletní sólový vývoj osobního systému propojujícího finance, rodinu, zdraví a vzdělávání do jednoho chytrého celku. Web + Android aplikace, end-to-end architektura."
-                 data-en="Complete solo development of a personal system connecting finance, family, health and learning into one smart whole. Web + Android app, end-to-end architecture.">
-              Kompletní sólový vývoj osobního systému propojujícího finance, rodinu, zdraví a vzdělávání do jednoho chytrého celku. Web + Android aplikace, end-to-end architektura.
-            </div>
-            <ul class="exp-bullets">
-              <li data-cs="Backend: Java / Spring WebFlux (reaktivní), R2DBC, PostgreSQL"
-                  data-en="Backend: Java / Spring WebFlux (reactive), R2DBC, PostgreSQL">
-                Backend: Java / Spring WebFlux (reaktivní), R2DBC, PostgreSQL
-              </li>
-              <li data-cs="Frontend: Angular, TypeScript, signals, standalone components, Three.js"
-                  data-en="Frontend: Angular, TypeScript, signals, standalone components, Three.js">
-                Frontend: Angular, TypeScript, signals, standalone components, Three.js
-              </li>
-              <li data-cs="Android aplikace publikovaná v Google Play, vlastní VPS, Linux administrace, SSL/DNS, Docker"
-                  data-en="Android app published on Google Play, own VPS, Linux administration, SSL/DNS, Docker">
-                Android aplikace publikovaná v Google Play, vlastní VPS, Linux administrace, SSL/DNS, Docker
-              </li>
-              <li data-cs="AI integrace (Gemini), automatizace, 400k+ řádků kódu — architektura, vývoj, DevOps a provoz"
-                  data-en="AI integration (Gemini), automation, 400k+ lines of code — architecture, development, DevOps and operations">
-                AI integrace (Gemini), automatizace, 400k+ řádků kódu — architektura, vývoj, DevOps a provoz
-              </li>
-            </ul>
-            <div class="exp-tags">
-              <span class="tag">Angular</span>
-              <span class="tag">Spring WebFlux</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">R2DBC</span>
-              <span class="tag">Linux VPS</span>
-              <span class="tag">Android</span>
-              <span class="tag">AI Integration</span>
-            </div>
-          </div>
-
-          <!-- DODO -->
-          <div class="exp-card">
-            <div class="exp-header">
-              <div class="exp-role">Angular Developer · Full-Stack</div>
-              <div class="exp-period">Oct 2022 – Jun 2025</div>
-            </div>
-            <div class="exp-company" data-cs="DODO · Full-time · Praha / Remote" data-en="DODO · Full-time · Prague / Remote">
-              DODO · Full-time · Praha / Remote
-            </div>
-            <div class="exp-desc"
-                 data-cs="Enterprise Angular aplikace pro logistickou platformu s .NET Core backendem. Vývoj core modulů, řešení kritických produkčních bugů, optimalizace výkonu."
-                 data-en="Enterprise Angular applications for a logistics platform with .NET Core backend. Core module development, critical production bug resolution, performance optimization.">
-              Enterprise Angular aplikace pro logistickou platformu s .NET Core backendem. Vývoj core modulů, řešení kritických produkčních bugů, optimalizace výkonu.
-            </div>
-            <ul class="exp-bullets">
-              <li data-cs="Vývoj komplexních Angular aplikací s NgRx state management a RxJS reactive streams"
-                  data-en="Development of complex Angular applications with NgRx state management and RxJS reactive streams">
-                Vývoj komplexních Angular aplikací s NgRx state management a RxJS reactive streams
-              </li>
-              <li data-cs="Tvorba a údržba vlastních UI knihoven sdílených napříč produktovým portfoliem"
-                  data-en="Creating and maintaining custom UI libraries shared across the product portfolio">
-                Tvorba a údržba vlastních UI knihoven sdílených napříč produktovým portfoliem
-              </li>
-              <li data-cs=".NET Core backend — REST API, integrace a úpravy napříč stackem"
-                  data-en=".NET Core backend — REST APIs, integrations and cross-stack modifications">
-                .NET Core backend — REST API, integrace a úpravy napříč stackem
-              </li>
-              <li data-cs="Průkopník AI-assisted developer workflow v týmu, Azure DevOps CI/CD"
-                  data-en="Pioneered AI-assisted developer workflow within the team, Azure DevOps CI/CD">
-                Průkopník AI-assisted developer workflow v týmu, Azure DevOps CI/CD
-              </li>
-            </ul>
-            <div class="exp-tags">
-              <span class="tag">Angular</span>
-              <span class="tag">NgRx</span>
-              <span class="tag">RxJS</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">.NET Core</span>
-              <span class="tag">Azure</span>
-              <span class="tag">CI/CD</span>
-            </div>
-          </div>
-
+        <div class="job">
+          <div class="job-head"><h3><span lang="cs">Zakladatel a vývojář — Vydajka.fun</span><span lang="en">Founder &amp; Developer — Vydajka.fun</span></h3><span class="when"><span lang="cs">12/2022 – dosud</span><span lang="en">12/2022 – present</span></span></div>
+          <p class="org"><span lang="cs">Vlastní produkt</span><span lang="en">Own product</span> · <a href="https://vydajka.fun">vydajka.fun</a></p>
+          <ul>
+            <li lang="cs">Webová aplikace, reaktivní backend a Android aplikace v Google Play</li>
+            <li lang="en">Web application, reactive backend and an Android app on Google Play</li>
+            <li lang="cs">Návrh architektury, datového modelu a nasazení; provoz na Linux serveru včetně DNS, SSL a záloh</li>
+            <li lang="en">Architecture, data model and deployment design; running it on a Linux server including DNS, SSL and backups</li>
+          </ul>
+          <p class="stack">Angular, Java Spring Boot / WebFlux, R2DBC, PostgreSQL, Linux, Android</p>
         </div>
-      </div>
-    </section>
 
-    <!-- PROJECT -->
-    <section id="project">
-      <div class="container">
-        <p class="section-label" data-cs="Vlajkový projekt" data-en="Flagship project">Vlajkový projekt</p>
-        <h2>Vydajka.fun</h2>
-        <div class="project-card">
-          <p data-cs="Vlastní produktový projekt postavený sólově od architektury po Go Live. Reaktivní backend v Java / Spring WebFlux + Angular frontend + Android aplikace v Google Play. Živé nasazení na vlastním Linux VPS s plnou DevOps odpovědností."
-             data-en="Own product project built solo from architecture to Go Live. Reactive Java / Spring WebFlux backend + Angular frontend + Android app on Google Play. Live deployment on own Linux VPS with full DevOps responsibility.">
-            Vlastní produktový projekt postavený sólově od architektury po Go Live. Reaktivní backend v Java / Spring WebFlux + Angular frontend + Android aplikace v Google Play. Živé nasazení na vlastním Linux VPS s plnou DevOps odpovědností.
-          </p>
-          <div class="project-meta">
-            <div>
-              <div class="pm-num">400k<span>+</span></div>
-              <div class="pm-label" data-cs="Řádků kódu" data-en="Lines of code">Řádků kódu</div>
-            </div>
-            <div>
-              <div class="pm-num">1<span>×</span></div>
-              <div class="pm-label" data-cs="Vývojář" data-en="Developer">Vývojář</div>
-            </div>
-            <div>
-              <div class="pm-num" data-cs="3 platformy" data-en="3 platforms">3 <span>platformy</span></div>
-              <div class="pm-label" data-cs="Web · Android · API" data-en="Web · Android · API">Web · Android · API</div>
-            </div>
-          </div>
-          <div class="project-links">
-            <a href="https://vydajka.fun" class="project-link" target="_blank" rel="noopener">🌐 vydajka.fun</a>
-            <a href="https://play.google.com/store/apps/details?id=fun.vydajka.app" class="project-link" target="_blank" rel="noopener">📱 Google Play</a>
-          </div>
+        <div class="job">
+          <div class="job-head"><h3><span lang="cs">Angular vývojář</span><span lang="en">Angular Developer</span></h3><span class="when">10/2022 – 06/2025</span></div>
+          <p class="org">DODO · <span lang="cs">Praha</span><span lang="en">Prague</span></p>
+          <ul>
+            <li lang="cs">Návrh a údržba enterprise Angular aplikací se složitou správou stavu</li>
+            <li lang="en">Designed and maintained enterprise Angular applications with complex state management</li>
+            <li lang="cs">Zrychlení frontendu (lazy loading, optimalizace bundlu)</li>
+            <li lang="en">Improved frontend performance (lazy loading, bundle optimisation)</li>
+            <li lang="cs">Úpravy a řešení produkčních chyb v .NET službách</li>
+            <li lang="en">Backend changes and production issue resolution in .NET services</li>
+          </ul>
+          <p class="stack">Angular, RxJS, NgRx, .NET Core, REST, Linux / Bash, CI/CD</p>
         </div>
-      </div>
-    </section>
 
-    <!-- LANGUAGES -->
-    <section id="languages">
-      <div class="container">
-        <p class="section-label" data-cs="Jazyky" data-en="Languages">Jazyky</p>
-        <h2 data-cs="Jazykové znalosti" data-en="Language skills">Jazykové znalosti</h2>
-        <div class="lang-grid">
-          <div class="lang-card">
-            <div class="lang-name" data-cs="Čeština" data-en="Czech">Čeština</div>
-            <div class="lang-level" data-cs="Rodilý mluvčí" data-en="Native">Rodilý mluvčí</div>
-          </div>
-          <div class="lang-card">
-            <div class="lang-name" data-cs="Angličtina" data-en="English">Angličtina</div>
-            <div class="lang-level" data-cs="Profesionální — technická dokumentace, komunikace v týmu" data-en="Professional — technical docs, team communication">
-              Profesionální — technická dokumentace, komunikace v týmu
-            </div>
-          </div>
+        <div class="job">
+          <div class="job-head"><h3><span lang="cs">Full-stack vývojář (Angular, Spring Boot)</span><span lang="en">Full-Stack Developer (Angular, Spring Boot)</span></h3><span class="when">01/2022 – 09/2022</span></div>
+          <p class="org">ASSIST – Software Services</p>
+          <ul>
+            <li lang="cs">Nové funkce a opravy enterprise aplikací v Angularu (RxJS, Material)</li>
+            <li lang="en">New features and fixes in enterprise Angular applications (RxJS, Material)</li>
+            <li lang="cs">Backend ve Spring Boot: REST API a zpracování dat</li>
+            <li lang="en">Spring Boot backend: REST APIs and data processing</li>
+          </ul>
         </div>
-      </div>
-    </section>
 
-    <!-- FOOTER -->
-    <footer>
-      <div class="inner">
-        <p>© 2026 Martin Fabián · OSVČ</p>
-        <a href="mailto:martin.fabian@vydajka.fun">martin.fabian@vydajka.fun</a>
-      </div>
-    </footer>
+        <div class="job">
+          <div class="job-head"><h3><span lang="cs">Java / JSF vývojář · L2 podpora 24/7</span><span lang="en">Java / JSF Developer · 24/7 L2 Support</span></h3><span class="when">03/2020 – 12/2022</span></div>
+          <p class="org">DXC Technology · <span lang="cs">Praha</span><span lang="en">Prague</span></p>
+          <ul>
+            <li lang="cs">Java EE aplikace (JSF, PrimeFaces, Hibernate, Spring) pro německou státní správu, remote Scrum</li>
+            <li lang="en">Java EE applications (JSF, PrimeFaces, Hibernate, Spring) for the German public sector, remote Scrum</li>
+            <li lang="cs">Předtím L2 podpora 24/7 pro čtyři kritické aplikace v Azure (Linux, Oracle); certifikace AZ-900</li>
+            <li lang="en">Before that, 24/7 L2 support for four critical applications on Azure (Linux, Oracle); AZ-900 certified</li>
+          </ul>
+        </div>
 
-    <script>
-      const buttons = document.querySelectorAll('.lang-btn');
+        <div class="job">
+          <div class="job-head"><h3><span lang="cs">Full-stack vývojář · systémový specialista</span><span lang="en">Full-Stack Developer · System Specialist</span></h3><span class="when">04/2017 – 02/2020</span></div>
+          <p class="org">Česká spořitelna · <span lang="cs">Praha</span><span lang="en">Prague</span></p>
+          <ul>
+            <li lang="cs">Angular 2+ aplikace a komponenty Java backendu (Spring); end-to-end testy (Puppeteer, Cucumber)</li>
+            <li lang="en">Angular 2+ applications and Java backend components (Spring); end-to-end tests (Puppeteer, Cucumber)</li>
+            <li lang="cs">Předtím správa vývojových prostředí core bankingu, nasazení s dodavateli, SQL reporty</li>
+            <li lang="en">Before that, development environments for core banking, deployments with vendors, SQL reporting</li>
+          </ul>
+        </div>
 
-      function applyLang(lang) {
-        document.documentElement.lang = lang;
-        document.querySelectorAll('[data-cs][data-en]').forEach(el => {
-          const content = el.getAttribute('data-' + lang);
-          if (content !== null) el.innerHTML = content;
-        });
-        buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
-        localStorage.setItem('lang', lang);
-      }
+        <div class="job">
+          <div class="job-head"><h3><span lang="cs">Operations specialista</span><span lang="en">Operations Specialist</span></h3><span class="when">08/2016 – 03/2017</span></div>
+          <p class="org">ČSOB · <span lang="cs">Praha</span><span lang="en">Prague</span></p>
+        </div>
 
-      buttons.forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
+        <h2><span lang="cs">Open source</span><span lang="en">Open source</span></h2>
+        <p><a href="https://github.com/martin-fabian/agent-engineering-rules">agent-engineering-rules</a> — <span lang="cs">pravidla pro práci s AI agenty ve skutečných repozitářích: malé změny, žádný spekulativní kód, ověření před prohlášením „hotovo“.</span><span lang="en">rules for AI coding agents in real repositories: small changes, no speculative code, verification before declaring "done".</span></p>
 
-      const saved = localStorage.getItem('lang');
-      if (saved && saved !== 'cs') applyLang(saved);
-    </script>
+        <h2><span lang="cs">Jazyky</span><span lang="en">Languages</span></h2>
+        <p><span lang="cs">Čeština — rodilý mluvčí · Angličtina — pracovní (dokumentace, komunikace v týmu)</span><span lang="en">Czech — native · English — professional working proficiency</span></p>
+      </article>
+    </div>
+    <script src="lang.js"></script>
   </body>
 </html>
